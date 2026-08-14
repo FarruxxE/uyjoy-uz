@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ t.register_title }} — UYJOY.UZ{% endblock %}
+
+{% block content %}
+<section class="max-w-md mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="rounded-3xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm p-8">
+        <h1 class="text-2xl font-extrabold text-gray-900 dark:text-gray-100 mb-1">{{ t.register_title }}</h1>
+        <p class="text-gray-500 dark:text-gray-400 mb-6 text-sm">{{ t.register_subtitle }}</p>
+
+        <form method="post" class="space-y-4">
+            {% csrf_token %}
+            {% for field in form %}
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <p class="text-xs text-red-600 dark:text-red-400 mt-1">{{ field.errors|striptags }}</p>
+                {% endif %}
+                {% if field.help_text %}
+                <p class="text-xs text-gray-400 mt-1">{{ field.help_text }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+            <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold transition-colors">{{ t.register_title }}</button>
+        </form>
+
+        <p class="text-sm text-gray-500 dark:text-gray-400 mt-6 text-center">
+            {{ t.have_account }} <a href="{% url 'listings:login' %}" class="font-semibold text-brand-700 dark:text-brand-400 hover:text-brand-800">{{ t.nav_login }}</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

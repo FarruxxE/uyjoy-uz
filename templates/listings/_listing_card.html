@@ -1,0 +1,34 @@
+{% load static %}
+<a href="{{ listing.get_absolute_url }}" class="reveal group relative rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 overflow-hidden card-hover hover:shadow-xl hover:border-brand-200 dark:hover:border-brand-700">
+    <div class="h-44 bg-gradient-to-br from-brand-100 via-brand-50 to-white dark:from-gray-700 dark:via-gray-800 dark:to-gray-800 flex items-center justify-center text-5xl relative overflow-hidden">
+        <span class="absolute -left-6 -bottom-8 w-24 h-24 rounded-full bg-brand-200/40 dark:bg-brand-800/30 group-hover:scale-125 transition-transform duration-500"></span>
+        <span class="absolute -right-4 -top-6 w-16 h-16 rounded-full bg-accent-200/40 dark:bg-accent-800/20 group-hover:scale-125 transition-transform duration-500"></span>
+        {% if listing.cover_image %}
+            <img src="{{ listing.cover_image.url }}" alt="{{ listing.title }}" class="w-full h-full object-cover relative">
+        {% else %}
+            <span class="relative">{{ listing.property_type.icon }}</span>
+        {% endif %}
+        <span class="absolute top-3 left-3 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-bold text-white uppercase tracking-wide {% if listing.deal_type == 'SALE' %}bg-brand-600/90{% else %}bg-accent-600/90{% endif %} backdrop-blur">
+            {% if listing.deal_type == 'SALE' %}{{ t.deal_sale }}{% else %}{{ t.deal_rent }}{% endif %}
+        </span>
+        {% if listing.is_featured %}
+        <span class="absolute top-3 right-3 inline-flex items-center gap-1 bg-white/90 dark:bg-gray-900/80 backdrop-blur rounded-full px-2.5 py-1 text-xs font-bold text-amber-600 dark:text-amber-400 shadow-sm">
+            ⭐ {{ t.top_badge }}
+        </span>
+        {% endif %}
+    </div>
+    <div class="p-5">
+        <p class="text-xs font-semibold text-brand-600 dark:text-brand-400 mb-1">{{ listing.property_type.icon }} {{ listing.property_type.name }} · {{ listing.region.name }}</p>
+        <h3 class="font-bold text-gray-900 dark:text-gray-100 group-hover:text-brand-700 dark:group-hover:text-brand-400 transition-colors leading-snug line-clamp-2">{{ listing.title }}</h3>
+        <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">{{ listing.district }}</p>
+        <div class="flex items-center gap-3 mt-3 text-xs text-gray-500 dark:text-gray-400">
+            {% if listing.rooms %}<span>🛏️ {{ listing.rooms }} {{ t.rooms_suffix }}</span>{% endif %}
+            <span>📐 {{ listing.area_sqm|floatformat:0 }} m²</span>
+            {% if listing.floor %}<span>🏢 {{ listing.floor }}/{{ listing.total_floors }}</span>{% endif %}
+        </div>
+        <div class="flex items-center justify-between mt-4">
+            <span class="text-lg font-extrabold text-gray-900 dark:text-gray-100">{{ listing.price|floatformat:0 }} <span class="text-sm font-semibold text-gray-500 dark:text-gray-400">{{ listing.currency }}</span></span>
+            <span class="text-xs font-semibold text-brand-700 dark:text-brand-400 bg-brand-50 dark:bg-brand-950/40 px-3 py-1.5 rounded-lg group-hover:bg-brand-600 group-hover:text-white transition-colors">{{ t.view_button }} →</span>
+        </div>
+    </div>
+</a>

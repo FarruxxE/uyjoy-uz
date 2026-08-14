@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ t.all_listings_title }} — UYJOY.UZ{% endblock %}
+
+{% block content %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="mb-8">
+        <h1 class="text-3xl font-extrabold text-gray-900 dark:text-gray-100">
+            {% if active_property_type %}{{ active_property_type.icon }} {{ active_property_type.name }}{% else %}{{ t.all_listings_title }}{% endif %}
+            {% if active_region %} — {{ active_region.name }}{% endif %}
+        </h1>
+        <p class="text-gray-500 dark:text-gray-400 mt-1">{{ listings.count }} {{ t.found_suffix }}</p>
+    </div>
+
+    <form method="get" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2 mb-8 bg-white dark:bg-gray-800 rounded-2xl border border-gray-100 dark:border-gray-700 p-3">
+        <input type="text" name="q" value="{{ q }}" placeholder="{{ t.filter_search_placeholder }}" class="col-span-2 lg:col-span-2 rounded-xl border border-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-400">
+        <select name="type" class="rounded-xl border border-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 px-3 py-2.5 text-sm">
+            <option value="">{{ t.search_type_placeholder }}</option>
+            {% for pt in property_types %}
+            <option value="{{ pt.slug }}" {% if active_property_type.slug == pt.slug %}selected{% endif %}>{{ pt.icon }} {{ pt.name }}</option>
+            {% endfor %}
+        </select>
+        <select name="region" class="rounded-xl border border-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 px-3 py-2.5 text-sm">
+            <option value="">{{ t.search_region_placeholder }}</option>
+            {% for r in regions %}
+            <option value="{{ r.slug }}" {% if active_region.slug == r.slug %}selected{% endif %}>{{ r.name }}</option>
+            {% endfor %}
+        </select>
+        <select name="deal" class="rounded-xl border border-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 px-3 py-2.5 text-sm">
+            <option value="">{{ t.search_deal_placeholder }}</option>
+            <option value="SALE" {% if deal_type == 'SALE' %}selected{% endif %}>{{ t.deal_sale }}</option>
+            <option value="RENT" {% if deal_type == 'RENT' %}selected{% endif %}>{{ t.deal_rent }}</option>
+        </select>
+        <input type="number" name="min_price" value="{{ min_price }}" placeholder="{{ t.filter_price_from }}" class="rounded-xl border border-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 px-3 py-2.5 text-sm">
+        <input type="number" name="max_price" value="{{ max_price }}" placeholder="{{ t.filter_price_to }}" class="rounded-xl border border-gray-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 px-3 py-2.5 text-sm">
+        <button type="submit" class="col-span-2 sm:col-span-1 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-4 py-2.5 transition-colors">{{ t.filter_button }}</button>
+    </form>
+
+    {% if listings %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for listing in listings %}
+            {% include 'listings/_listing_card.html' with listing=listing %}
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="text-center py-20 rounded-2xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 text-gray-500 dark:text-gray-400">{{ t.no_listings_found }}</div>
+    {% endif %}
+</section>
+{% endblock %}

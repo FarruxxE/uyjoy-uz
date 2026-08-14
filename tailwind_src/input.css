@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@source "../templates/**/*.html";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui;
+
+    --color-brand-50: #ecfdf5;
+    --color-brand-100: #d1fae5;
+    --color-brand-200: #a7f3d0;
+    --color-brand-300: #6ee7b7;
+    --color-brand-400: #34d399;
+    --color-brand-500: #10b981;
+    --color-brand-600: #059669;
+    --color-brand-700: #047857;
+    --color-brand-800: #065f46;
+    --color-brand-900: #064e3b;
+
+    --color-accent-300: #fde68a;
+    --color-accent-400: #fbbf24;
+    --color-accent-500: #d4a017;
+    --color-accent-600: #b8860b;
+    --color-accent-700: #92660a;
+
+    --color-ink-900: #0a1210;
+    --color-ink-800: #0f1c19;
+}

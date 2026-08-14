@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ t.nav_login }} — UYJOY.UZ{% endblock %}
+
+{% block extra_head %}
+<style>
+    #login-form input[type="text"], #login-form input[type="password"] {
+        width: 100%;
+        border-radius: 0.75rem;
+        border: 1px solid #e5e7eb;
+        padding: 0.625rem 1rem;
+        color: #1f2937;
+    }
+    .dark #login-form input[type="text"], .dark #login-form input[type="password"] {
+        border-color: #374151;
+        background-color: #1f2937;
+        color: #f3f4f6;
+    }
+    #login-form input:focus { outline: none; box-shadow: 0 0 0 2px var(--color-brand-400); }
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="max-w-md mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="rounded-3xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm p-8">
+        <h1 class="text-2xl font-extrabold text-gray-900 dark:text-gray-100 mb-1">{{ t.welcome_title }}</h1>
+        <p class="text-gray-500 dark:text-gray-400 mb-6 text-sm">{{ t.welcome_subtitle }}</p>
+
+        <form method="post" id="login-form" class="space-y-4">
+            {% csrf_token %}
+            {% for field in form %}
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 dark:text-gray-300 mb-1">{{ field.label }}</label>
+                {{ field }}
+                {% if field.errors %}
+                <p class="text-xs text-red-600 dark:text-red-400 mt-1">{{ field.errors|striptags }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+            {% if form.non_field_errors %}
+            <p class="text-xs text-red-600 dark:text-red-400">{{ form.non_field_errors|striptags }}</p>
+            {% endif %}
+            <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold transition-colors">{{ t.nav_login }}</button>
+        </form>
+
+        <p class="text-sm text-gray-500 dark:text-gray-400 mt-6 text-center">
+            {{ t.no_account }} <a href="{% url 'listings:register' %}" class="font-semibold text-brand-700 dark:text-brand-400 hover:text-brand-800">{{ t.nav_register }}</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ article.title }} — UYJOY.UZ{% endblock %}
+
+{% block content %}
+<section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <a href="{% url 'listings:article_list' %}" class="text-sm font-semibold text-gray-500 dark:text-gray-400 hover:text-brand-700 dark:hover:text-brand-400">← {{ t.nav_articles }}</a>
+
+    <div class="mt-6 rounded-3xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 shadow-sm p-8">
+        <div class="w-14 h-14 rounded-2xl bg-brand-50 dark:bg-brand-950/40 flex items-center justify-center text-3xl mb-5">{{ article.icon }}</div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 dark:text-gray-100">{{ article.title }}</h1>
+        <p class="text-gray-500 dark:text-gray-400 mt-3">{{ article.excerpt }}</p>
+        <div class="mt-6 pt-6 border-t border-gray-100 dark:border-gray-700 text-gray-700 dark:text-gray-300 leading-relaxed whitespace-pre-line">{{ article.content }}</div>
+    </div>
+
+    {% if other_articles %}
+    <div class="mt-12">
+        <h2 class="text-lg font-bold text-gray-900 dark:text-gray-100 mb-4">{{ t.nav_articles }}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            {% for a in other_articles %}
+            <a href="{{ a.get_absolute_url }}" class="rounded-xl bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700 p-4 hover:border-brand-200 dark:hover:border-brand-700 transition-colors">
+                <span class="text-xl">{{ a.icon }}</span>
+                <p class="text-sm font-semibold text-gray-900 dark:text-gray-100 mt-2 leading-snug">{{ a.title }}</p>
+            </a>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
